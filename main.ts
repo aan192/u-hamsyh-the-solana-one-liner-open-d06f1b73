@@ -15,4 +15,10 @@ if (!fs.existsSync(outDir)) {
   fs.mkdirSync(outDir, { recursive: true });
 }
 fs.writeFileSync(path.join(outDir, 'entry.txt'), msg, 'utf8');
+
+const readBack = fs.readFileSync(path.join(outDir, 'entry.txt'), 'utf8');
+if (readBack !== msg) {
+  throw new Error("Read-back verification failed");
+}
+
 console.log(msg);
